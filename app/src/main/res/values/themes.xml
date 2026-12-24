@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.GASTITOS" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Fuente de la app -->
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+
+        <!-- Fondo de la app -->
+        <item name="android:windowBackground">@drawable/bg_fondo</item>
+
+        <!-- Colores de texto base -->
+        <item name="android:textColorPrimary">@color/texto_principal</item>
+        <item name="android:textColorSecondary">@color/texto_secundario</item>
+    </style>
+
+    <style name="Theme.GASTITOS" parent="Base.Theme.GASTITOS" />
+
+    <!-- Ver la vista de la imagen con bordes redondeados -->
+    <style name="FormaImagenRedonda">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+</resources>

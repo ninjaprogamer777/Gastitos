@@ -1,0 +1,34 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.GASTITOS" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Fuente de la app -->
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+
+        <!-- Fondo de la app -->
+        <item name="android:windowBackground">@drawable/bg_fondo</item>
+    </style>
+
+    <!-- Color del background de la app (modo oscuro) -->
+    <color name="fondo_blanco_oscuro">#0F0F12</color>
+
+    <!-- Color de los textos (modo oscuro) -->
+    <color name="texto_principal">#FFFFFF</color>
+    <color name="texto_secundario">#D4D4D8</color>
+    <color name="texto_hint">#9CA3AF</color>
+
+    <!-- Color suave: categoría sin seleccionar en modo oscuro -->
+    <color name="gasto_suave">#3A1D1F</color>
+    <color name="ingreso_suave">#17301F</color>
+
+    <!-- Botón "Atrás" -->
+    <!-- Círculo negro, icono blanco y borde claro para que se vea sobre el fondo -->
+    <color name="boton_atras_fondo">#000000</color>
+    <color name="boton_atras_icono">#FFFFFF</color>
+    <color name="boton_atras_borde">#4DFFFFFF</color>
+
+    <!-- Colores suaves para el aviso de sin conexión -->
+    <color name="aviso_sin_red_fondo">#3B161A</color>
+    <color name="aviso_sin_red_borde">#CF6679</color>
+    <color name="aviso_sin_red_texto">#F8D7DA</color>
+</resources>

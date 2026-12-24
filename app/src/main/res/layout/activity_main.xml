@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_fondo"
+    tools:context=".MainActivity">
+
+    <!-- Zona con scroll: todo el contenido de la pantalla -->
+    <ScrollView
+        android:id="@+id/scrollMain"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- El padding inferior deja espacio para que el botón + no tape la última tarjeta -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingBottom="110dp">
+
+            <!-- Texto de Saludo -->
+            <TextView
+                android:id="@+id/txtSaludo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="56dp"
+                android:text="¡Buenos días, usuario!"
+                android:textColor="@color/texto_principal"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Ícono del Easter Egg -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEasterEgg"
+                style="?attr/materialIconButtonStyle"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="24dp"
+                android:contentDescription="Easter egg"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                app:backgroundTint="@color/boton_atras_fondo"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/easter_egg_icon"
+                app:iconTint="@color/boton_atras_icono"
+                app:strokeColor="@color/boton_atras_borde"
+                app:iconPadding="0dp"
+                app:iconSize="28dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/boton_atras_fondo" />
+
+            <!-- Subtítulo debajo del saludo -->
+            <TextView
+                android:id="@+id/txtSubtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="5dp"
+                android:text="¿Un nuevo gasto?"
+                android:textColor="@color/texto_secundario"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtSaludo" />
+
+            <!-- Tarjeta tipo menú para el estado sin conexión -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardAvisoSinRed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="14dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/aviso_sin_red_fondo"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtSubtitulo"
+                app:strokeColor="@color/aviso_sin_red_borde"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/ivIconoSinRed"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="14dp"
+                        android:contentDescription="Sin conexión"
+                        android:src="@android:drawable/stat_notify_error"
+                        app:tint="@color/aviso_sin_red_texto" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvTituloSinRed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Estás sin conexión :("
+                            android:textColor="@color/aviso_sin_red_texto"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvSubtituloSinRed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Los movimientos que realices sin conexión se guardarán en local hasta que recuperes la conexión a internet."
+                            android:textColor="@color/aviso_sin_red_texto"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Tarjeta de Gasto Total -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardGastoTotal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="24dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="2dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardAvisoSinRed"
+                app:strokeWidth="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/layoutInteriorTarjeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="?attr/colorOutlineVariant">
+
+                    <!-- Botón superior derecho para alternar entre consejo y resumen -->
+                    <TextView
+                        android:id="@+id/btnModoConsejo"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="!"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <!-- Contenido normal de ingreso total y barras por categoría -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/grupoContenidoNormal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/lblGastoTitulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Balance disponible"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="14sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/lblGastoCantidad"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="0,00 €"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="32sp"
+                            android:textStyle="bold"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/lblGastoTitulo" />
+
+                        <TextView
+                            android:id="@+id/lblSubtituloBalance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:text="Resumen del mes"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="14sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/lblGastoCantidad"/>
+
+                        <!-- Primera fila -->
+                        <LinearLayout
+                            android:id="@+id/filaUno"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/lblSubtituloBalance">
+
+                            <ImageView
+                                android:id="@+id/iconoCatUno"
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_marginEnd="12dp"
+                                android:contentDescription="Categoría 1"
+                                android:src="@drawable/example_icon"
+                                app:tint="?attr/colorOnSurface" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tituloCatUno"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Sin gastos"
+                                    android:textColor="@color/texto_principal"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/contenedorBarraUno"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="18dp"
+                                    android:layout_marginTop="6dp">
+
+                                    <View
+                                        android:id="@+id/barraUno"
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/forma_barra_categoria" />
+                                </FrameLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Segunda fila -->
+                        <LinearLayout
+                            android:id="@+id/filaDos"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/filaUno">
+
+                            <ImageView
+                                android:id="@+id/iconoCatDos"
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_marginEnd="12dp"
+                                android:contentDescription="Categoría 2"
+                                android:src="@drawable/example_icon"
+                                app:tint="?attr/colorOnSurface" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tituloCatDos"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Sin gastos"
+                                    android:textColor="@color/texto_principal"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/contenedorBarraDos"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="18dp"
+                                    android:layout_marginTop="6dp">
+
+                                    <View
+                                        android:id="@+id/barraDos"
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/forma_barra_categoria" />
+                                </FrameLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Tercera fila -->
+                        <LinearLayout
+                            android:id="@+id/filaTres"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/filaDos">
+
+                            <ImageView
+                                android:id="@+id/iconoCatTres"
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_marginEnd="12dp"
+                                android:contentDescription="Categoría 3"
+                                android:src="@drawable/example_icon"
+                                app:tint="?attr/colorOnSurface" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tituloCatTres"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Sin gastos"
+                                    android:textColor="@color/texto_principal"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/contenedorBarraTres"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="18dp"
+                                    android:layout_marginTop="6dp">
+
+                                    <View
+                                        android:id="@+id/barraTres"
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/forma_barra_categoria" />
+                                </FrameLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- Contenido alternativo en modo consejo financiero -->
+                    <LinearLayout
+                        android:id="@+id/layoutModoConsejo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingEnd="36dp"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/lblTituloModoConsejo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Consejo financiero"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/lblTextoConsejoTarjeta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Cargando consejo..."
+                            android:textColor="#FFFFFF"
+                            android:textSize="20sp"
+                            android:textStyle="normal" />
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+
+            <!-- Filtro de transacciones: Todas, Ingresos y Gastos -->
+            <HorizontalScrollView
+                android:id="@+id/scrollFiltros"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:clipToPadding="false"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:scrollbars="none"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardGastoTotal">
+
+                <!-- Siempre hay un filtro marcado -->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupFiltro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipTodas"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="Todas"
+                        android:textColor="@color/texto_principal"
+                        app:chipCornerRadius="50dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipIngresos"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ingresos"
+                        android:textColor="@color/texto_principal"
+                        app:checkedIconTint="@android:color/white"
+                        app:chipBackgroundColor="@color/chip_fondo_ingreso"
+                        app:chipCornerRadius="50dp"
+                        app:chipStrokeColor="@color/ingreso_principal"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipGastos"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Gastos"
+                        android:textColor="@color/texto_principal"
+                        app:checkedIconTint="@android:color/white"
+                        app:chipBackgroundColor="@color/chip_fondo_gasto"
+                        app:chipCornerRadius="50dp"
+                        app:chipStrokeColor="@color/gasto_principal"
+                        app:chipStrokeWidth="1dp" />
+
+                </com.google.android.material.chip.ChipGroup>
+
+            </HorizontalScrollView>
+
+            <!-- Tarjeta de Transacciones recientes (crece con las filas, hasta 5) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardTransacciones"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="2dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/scrollFiltros"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Título de la tarjeta y "Ver más ->" arriba a la derecha -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/lblTransacciones"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Movimientos recientes"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnVerMasArriba"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:drawablePadding="4dp"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:minHeight="48dp"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="Ver más"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            app:drawableEndCompat="@drawable/ic_arrow_right"
+                            app:drawableTint="?attr/colorOnSurfaceVariant" />
+
+
+                    </LinearLayout>
+
+                    <!-- Transacciones -->
+                    <FrameLayout
+                        android:id="@+id/frameTransacciones"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:minHeight="192dp">
+
+                        <LinearLayout
+                            android:id="@+id/listaTransacciones"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+
+                        <!-- Mensaje cuando no hay transacciones que mostrar -->
+                        <TextView
+                            android:id="@+id/txtListaVacia"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="14sp"
+                            android:visibility="gone" />
+
+                    </FrameLayout>
+
+                    <!-- Botón Ver más (aparece si hay más de 5 transacciones) -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVerMasAbajo"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="12dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:insetLeft="0dp"
+                        android:insetRight="0dp"
+                        android:text="Ver más"
+                        android:textAllCaps="false"
+                        android:textColor="@color/boton_atras_icono"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        app:backgroundTint="@color/boton_atras_fondo"
+                        app:cornerRadius="28dp"
+                        app:strokeColor="@color/boton_atras_borde"
+                        app:strokeWidth="1dp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+    <!-- Botón + (Añadir Gasto) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAnadir"
+        style="?attr/materialIconButtonStyle"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginBottom="15dp"
+        android:contentDescription="+"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        app:backgroundTint="@color/boton_atras_fondo"
+        app:cornerRadius="35dp"
+        app:icon="@drawable/ic_add"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="32dp"
+        app:iconTint="@color/boton_atras_icono"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.953"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@color/boton_atras_borde"
+        app:strokeWidth="1dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

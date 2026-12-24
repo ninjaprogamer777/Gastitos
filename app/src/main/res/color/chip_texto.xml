@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- SELECCIONADA: texto blanco | SIN SELECCIONAR: texto del color del tema (claro u oscuro) -->
+    <item android:color="@color/white" android:state_checked="true"/>
+    <item android:color="?attr/colorOnSurface"/>
+</selector>

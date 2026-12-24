@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/txtComoQuieresQueTeLlamemos"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ActivityPantallaBienvenida_SolicitarNombre">
+
+    <!-- Botón "Atrás" -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonAtras"
+        style="?attr/materialIconButtonStyle"
+        android:layout_width="62dp"
+        android:layout_height="62dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="32dp"
+        android:contentDescription="Volver"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        app:backgroundTint="@color/boton_atras_fondo"
+        app:cornerRadius="28dp"
+        app:icon="@drawable/ic_arrow_back"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="24dp"
+        app:iconTint="@color/boton_atras_icono"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@color/boton_atras_borde"
+        app:strokeWidth="1dp" />
+
+    <!-- Botón "Siguiente" -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonSiguiente"
+        style="?attr/materialIconButtonStyle"
+        android:layout_width="62dp"
+        android:layout_height="62dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="32dp"
+        android:contentDescription="Siguiente"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        app:backgroundTint="@color/boton_atras_fondo"
+        app:cornerRadius="28dp"
+        app:icon="@drawable/ic_arrow_forward"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="24dp"
+        app:iconTint="@color/boton_atras_icono"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:strokeColor="@color/boton_atras_borde"
+        app:strokeWidth="1dp" />
+
+    <!-- Texto de pregunta -->
+    <TextView
+        android:id="@+id/textTitulo_PantallaNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="150dp"
+        android:gravity="center"
+        android:text="¿Cómo quieres que te llamemos?"
+        android:textColor="@color/texto_principal"
+        android:textAlignment="center"
+        android:textSize="34sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Campo para escribir el nombre -->
+    <EditText
+        android:id="@+id/editNombre"
+        android:layout_width="250dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="120dp"
+        android:background="@drawable/bg_campo_nombre_pantalla_bienvenida"
+        android:ems="10"
+        android:gravity="center"
+        android:hint="Escribe tu nombre..."
+        android:textColor="@color/texto_hint"
+        android:inputType="textPersonName"
+        android:maxLength="20"
+        android:maxLines="1"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textAlignment="center"
+        android:textColorHint="#718096"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textTitulo_PantallaNombre" />
+
+    <!-- Subtitulo orientativo -->
+    <TextView
+        android:id="@+id/textSubtitulo_PantallaNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="45dp"
+        android:text="No podrás cambiar tu nombre más adelante."
+        android:textColor="@color/texto_secundario"
+        android:textSize="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editNombre" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

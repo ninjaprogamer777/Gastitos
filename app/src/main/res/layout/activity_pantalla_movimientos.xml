@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ActivityPantallaMovimientos">
+
+    <!-- Título de la pantalla -->
+    <TextView
+        android:id="@+id/txtTituloMovimientosRecientes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Mis movimientos"
+        android:textColor="@color/texto_principal"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Botón de atrás -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAtras_AnadirGasto"
+        style="?attr/materialIconButtonStyle"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:contentDescription="Volver"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        app:backgroundTint="@color/boton_atras_fondo"
+        app:cornerRadius="24dp"
+        app:icon="@drawable/ic_arrow_back"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="24dp"
+        app:iconTint="@color/boton_atras_icono"
+        app:strokeColor="@color/boton_atras_borde"
+        app:strokeWidth="1dp"
+        app:layout_constraintBottom_toBottomOf="@+id/txtTituloMovimientosRecientes"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/txtTituloMovimientosRecientes" />
+
+    <!-- Contenedor debajo de la cabecera -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/coordinatorMovimientos"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnAtras_AnadirGasto">
+
+        <!-- AppBarLayout con PieChart desplazable y barra de búsqueda/filtro anclada arriba -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarMovimientos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            app:elevation="0dp">
+
+            <!-- Gráfica de movimientos (GitHub) -->
+            <com.github.mikephil.charting.charts.PieChart
+                android:id="@+id/pieChartMovimientos"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="6dp"
+                app:layout_scrollFlags="scroll" />
+
+            <!-- Fila de búsqueda y botón de filtro con márgenes laterales y estética de Gastitos -->
+            <LinearLayout
+                android:id="@+id/layoutBusquedaFiltro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="10dp">
+
+                <!-- Campo de búsqueda -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilBuscarMovimiento"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    app:boxCornerRadiusBottomEnd="20dp"
+                    app:boxCornerRadiusBottomStart="20dp"
+                    app:boxCornerRadiusTopEnd="20dp"
+                    app:boxCornerRadiusTopStart="20dp"
+                    app:endIconMode="clear_text"
+                    app:startIconDrawable="@drawable/ic_search">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etBuscarMovimiento"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_campo_nombre_pantalla_bienvenida"
+                        android:hint="Buscar por nombre o nota..."
+                        android:textColor="@color/texto_hint"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Botón de filtro -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFiltrarMovimientos"
+                    style="?attr/materialIconButtonStyle"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="Filtrar movimientos"
+                    app:backgroundTint="@color/boton_atras_fondo"
+                    app:cornerRadius="25dp"
+                    app:icon="@android:drawable/ic_menu_sort_by_size"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="22dp"
+                    app:iconTint="@color/boton_atras_icono"
+                    app:strokeColor="@color/boton_atras_borde"
+                    app:strokeWidth="1dp" />
+            </LinearLayout>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <!-- ScrollView con lista de movimientos -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollMovimientos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="12dp"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <!-- Lista de movimientos -->
+            <LinearLayout
+                android:id="@+id/contenedorMovimientos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical" />
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

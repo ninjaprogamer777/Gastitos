@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Ruta permitida para las fotos hechas desde la cámara -->
+<paths>
+    <cache-path
+        name="fotos_transacciones"
+        path="images/" />
+</paths>

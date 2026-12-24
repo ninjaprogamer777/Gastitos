@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="28dp" android:viewportHeight="32" android:viewportWidth="32" android:width="28dp">
+
+    <!-- Este group aplica márgenes -->
+    <group
+        android:pivotX="16"
+        android:pivotY="16"
+        android:scaleX="0.82"
+        android:scaleY="0.82">
+        <path
+            android:pathData="M4,14v16h24L28,14M2,9v5h28L30,9ZM16,9s-2,-9 -8,-6s8,6 8,6s2,-9 8,-6s-8,6 -8,6m0,0v21"
+            android:strokeColor="#000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3"/>
+    </group>
+
+</vector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modo claro: círculo blanco, icono negro y borde suave -->
+    <color name="boton_atras_fondo">#FFFFFF</color>
+    <color name="boton_atras_icono">#000000</color>
+    <color name="boton_atras_borde">#1A000000</color>
+</resources>
